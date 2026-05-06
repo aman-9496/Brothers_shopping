@@ -1,56 +1,136 @@
-# Allure Online Shopping
+# 🛍️ Brothers Shopping
 
-A premium, elegant e-commerce platform designed for modern social-media active buyers. 
+A premium full-stack e-commerce platform built for modern online buyers in Ethiopia.  
+Browse, order, and manage fashion products with a beautiful and fast experience.
 
-This repository contains both the frontend and backend applications for the Allure Shopping experience.
+---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
-allure-website/
-├── allure-frontend/    # Next.js 15 Frontend
-└── allure-backend/     # Node.js/Express + Prisma Backend
+Brothers-shopping/
+├── allure-frontend/          # Next.js 15 Frontend (Storefront + Admin)
+│   └── allure-backend/       # Node.js + Express + Prisma Backend
 ```
 
-## Features
+---
 
-- **Dynamic Catalog:** Browse products with advanced filtering and real-time availability.
-- **Custom Pre-orders:** Dedicated flow for requesting items from SHEIN or Turkey.
-- **Premium UX:** High-fidelity UI with smooth animations and glassmorphism aesthetics.
-- **Manual Payment Flow:** Seamless integration with local payment methods (Telebirr, CBE, Cash on Delivery).
-- **Admin Dashboard:** Full control over products, orders, and content.
+## ✨ Features
 
-## Getting Started
+- 🛒 **Product Catalog** — Browse with filters, search, and categories
+- 📦 **Order Management** — Place and track orders easily
+- 💳 **Manual Payment Flow** — Telebirr, CBE, Cash on Delivery
+- 🎨 **Custom Pre-orders** — Request items from SHEIN or Turkey
+- ❤️ **Wishlist** — Save favorites (works for guests too)
+- ⭐ **Reviews** — Verified purchase reviews
+- 📱 **Mobile Friendly** — Fully responsive with mobile bottom nav
+- 🔐 **Admin Dashboard** — Manage products, orders, customers, content
+- 🌙 **Dark/Light Mode** — Admin panel supports theme switching
+- 📝 **CMS** — Edit hero, banners, and social links from the dashboard
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 15, TypeScript, Tailwind CSS v4 |
+| State | Zustand (with localStorage persistence) |
+| Forms | React Hook Form + Zod |
+| Backend | Node.js, Express.js v5, TypeScript |
+| Database | PostgreSQL + Prisma ORM |
+| Auth | JWT (Access Token + Refresh Token) |
+| Security | bcrypt, RBAC (CUSTOMER / ADMIN / STAFF) |
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - Node.js 18+
-- PostgreSQL (database)
-- npm or yarn
+- PostgreSQL
+- npm
 
-### Setup
+### 1. Clone the repository
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/your-username/allure-website.git
-   cd allure-website
-   ```
+```bash
+git clone https://github.com/aman-9496/Brothers_shopping.git
+cd Brothers_shopping
+```
 
-2. **Backend Configuration:**
-   - Go to `allure-backend/`.
-   - Copy `.env.example` to `.env` and fill in your database and JWT details.
-   - Run `npm install`.
-   - Run `npx prisma generate` and `npx prisma migrate dev`.
-   - Start with `npm run dev`.
+### 2. Backend Setup
 
-3. **Frontend Configuration:**
-   - Go to `allure-frontend/`.
-   - Run `npm install`.
-   - Setup `.env.local` with `NEXT_PUBLIC_API_URL=http://localhost:5000/api`.
-   - Start with `npm run dev`.
+```bash
+cd allure-frontend/allure-backend
+npm install
+```
 
-## Tech Stack
+Create `.env` file:
+```env
+PORT=5000
+DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/brothersdb?schema=public"
+JWT_SECRET="your_jwt_secret"
+NODE_ENV=development
+```
 
-- **Frontend:** Next.js 15, Tailwind CSS 4, Zustand, Lucide React.
-- **Backend:** Node.js, Express, Prisma ORM, PostgreSQL.
-- **Payments:** Manual Verification (Telebirr, CBE).
+```bash
+npx prisma generate
+npx prisma migrate dev
+npm run seed:admin
+npm run dev
+```
+
+### 3. Frontend Setup
+
+```bash
+cd allure-frontend
+npm install
+```
+
+Create `.env.local` file:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```
+
+```bash
+npm run dev
+```
+
+- Frontend: [http://localhost:3000](http://localhost:3000)
+- Backend: [http://localhost:5000](http://localhost:5000)
+
+---
+
+## 🔐 Admin Access
+
+Go to [http://localhost:3000/admin/login](http://localhost:3000/admin/login)
+
+Run the seed command to create the admin user:
+```bash
+cd allure-frontend/allure-backend
+npm run seed:admin
+```
+
+---
+
+## 📸 Pages
+
+| Page | URL |
+|---|---|
+| Home | `/` |
+| Catalog | `/catalog` |
+| Product Detail | `/product/[id]` |
+| Cart | `/cart` |
+| Checkout | `/checkout` |
+| Wishlist | `/account/wishlist` |
+| Track Order | `/track-order` |
+| Custom Pre-order | `/custom-preorder` |
+| Admin Dashboard | `/admin/dashboard` |
+
+---
+
+## 👨‍💻 Developer
+
+Built with ❤️ by **Amanu Muhammed**  
+GitHub: [@aman-9496](https://github.com/aman-9496)
